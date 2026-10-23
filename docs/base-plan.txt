@@ -1,0 +1,37 @@
+-Movie-
+id: uuid
+title: string
+poster: url?
+trailer: url?
+releaseDate: date
+
+-Genre-
+id: uuid
+name: string (unique)
+
+-StreamingService-
+id: uuid
+name: string (unique)
+
+-MovieGenre-              (Movie <-> Genre)
+id: uuid
+movieId: -> Movie
+genreId: -> Genre
+
+-MovieStreaming-          ( Movie <-> StreamingService)
+id: uuid
+movieId: -> Movie
+streamingServiceId: -> StreamingService
+
+-User-
+id: uuid
+login: string (unique)
+passwordHash: string
+
+-UserMovie-               (User <-> Movie)
+id: uuid
+userId: -> User
+movieId: -> Movie
+status: toWatch | watched
+updatedAt: date
+(unique: userId + movieId)
