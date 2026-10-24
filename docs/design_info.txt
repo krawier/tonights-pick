@@ -1,0 +1,16 @@
+For future use if you need to use it:
+
+Main colors of the app:
+#2D2323 - brown (background)
+#3A3A3C - grey (UI)
+#E5484D - red (UI)
+#F5A524 - yellow (UI)
+
+For the labels in Taste Tab:
+
+70s: vinyl record (“vinyl” or “record”)
+80s: boombox (“boombox” or “radio”)
+90s: VHS tape
+00s: flip phone or CD (“cd” or “disc”)
+10s: smartphone
+20s: streaming or TV (“tv” or “cast”)
