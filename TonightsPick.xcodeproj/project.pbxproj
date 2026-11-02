@@ -1,0 +1,575 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A15D31673093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf in Resources */ = {isa = PBXBuildFile; fileRef = A15D31643093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf */; };
+		A15D31683093B13600DE35A4 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = A15D31663093B13600DE35A4 /* README.md */; };
+		A15D31693093B13600DE35A4 /* design_info.txt in Resources */ = {isa = PBXBuildFile; fileRef = A15D31633093B13600DE35A4 /* design_info.txt */; };
+		A15D316A3093B13600DE35A4 /* base-plan.txt in Resources */ = {isa = PBXBuildFile; fileRef = A15D31623093B13600DE35A4 /* base-plan.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A15D31333093AF9B00DE35A4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A15D311D3093AF9A00DE35A4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A15D31243093AF9A00DE35A4;
+			remoteInfo = TonightsPick;
+		};
+		A15D313D3093AF9C00DE35A4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A15D311D3093AF9A00DE35A4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A15D31243093AF9A00DE35A4;
+			remoteInfo = TonightsPick;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A15D31253093AF9A00DE35A4 /* TonightsPick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TonightsPick.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A15D31323093AF9B00DE35A4 /* TonightsPickTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TonightsPickTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A15D313C3093AF9C00DE35A4 /* TonightsPickUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TonightsPickUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A15D31613093B13600DE35A4 /* backend */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = backend; sourceTree = "<group>"; };
+		A15D31623093B13600DE35A4 /* base-plan.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "base-plan.txt"; sourceTree = "<group>"; };
+		A15D31633093B13600DE35A4 /* design_info.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = design_info.txt; sourceTree = "<group>"; };
+		A15D31643093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = Tonights_Pick_App_desc_krawczyk_284208.pdf; sourceTree = "<group>"; };
+		A15D31663093B13600DE35A4 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A15D31273093AF9A00DE35A4 /* TonightsPick */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TonightsPick;
+			sourceTree = "<group>";
+		};
+		A15D31353093AF9B00DE35A4 /* TonightsPickTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TonightsPickTests;
+			sourceTree = "<group>";
+		};
+		A15D313F3093AF9C00DE35A4 /* TonightsPickUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TonightsPickUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A15D31223093AF9A00DE35A4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		A15D312F3093AF9B00DE35A4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		A15D31393093AF9C00DE35A4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A15D311C3093AF9A00DE35A4 = {
+			isa = PBXGroup;
+			children = (
+				A15D31613093B13600DE35A4 /* backend */,
+				A15D31653093B13600DE35A4 /* docs */,
+				A15D31663093B13600DE35A4 /* README.md */,
+				A15D31273093AF9A00DE35A4 /* TonightsPick */,
+				A15D31353093AF9B00DE35A4 /* TonightsPickTests */,
+				A15D313F3093AF9C00DE35A4 /* TonightsPickUITests */,
+				A15D31263093AF9A00DE35A4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A15D31263093AF9A00DE35A4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A15D31253093AF9A00DE35A4 /* TonightsPick.app */,
+				A15D31323093AF9B00DE35A4 /* TonightsPickTests.xctest */,
+				A15D313C3093AF9C00DE35A4 /* TonightsPickUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A15D31653093B13600DE35A4 /* docs */ = {
+			isa = PBXGroup;
+			children = (
+				A15D31623093B13600DE35A4 /* base-plan.txt */,
+				A15D31633093B13600DE35A4 /* design_info.txt */,
+				A15D31643093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf */,
+			);
+			path = docs;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A15D31243093AF9A00DE35A4 /* TonightsPick */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A15D31443093AF9C00DE35A4 /* Build configuration list for PBXNativeTarget "TonightsPick" */;
+			buildPhases = (
+				A15D31213093AF9A00DE35A4 /* Sources */,
+				A15D31223093AF9A00DE35A4 /* Frameworks */,
+				A15D31233093AF9A00DE35A4 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				A15D31273093AF9A00DE35A4 /* TonightsPick */,
+			);
+			name = TonightsPick;
+			productName = TonightsPick;
+			productReference = A15D31253093AF9A00DE35A4 /* TonightsPick.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A15D31313093AF9B00DE35A4 /* TonightsPickTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A15D31473093AF9C00DE35A4 /* Build configuration list for PBXNativeTarget "TonightsPickTests" */;
+			buildPhases = (
+				A15D312E3093AF9B00DE35A4 /* Sources */,
+				A15D312F3093AF9B00DE35A4 /* Frameworks */,
+				A15D31303093AF9B00DE35A4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A15D31343093AF9B00DE35A4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A15D31353093AF9B00DE35A4 /* TonightsPickTests */,
+			);
+			name = TonightsPickTests;
+			productName = TonightsPickTests;
+			productReference = A15D31323093AF9B00DE35A4 /* TonightsPickTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A15D313B3093AF9C00DE35A4 /* TonightsPickUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A15D314A3093AF9C00DE35A4 /* Build configuration list for PBXNativeTarget "TonightsPickUITests" */;
+			buildPhases = (
+				A15D31383093AF9C00DE35A4 /* Sources */,
+				A15D31393093AF9C00DE35A4 /* Frameworks */,
+				A15D313A3093AF9C00DE35A4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A15D313E3093AF9C00DE35A4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A15D313F3093AF9C00DE35A4 /* TonightsPickUITests */,
+			);
+			name = TonightsPickUITests;
+			productName = TonightsPickUITests;
+			productReference = A15D313C3093AF9C00DE35A4 /* TonightsPickUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A15D311D3093AF9A00DE35A4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A15D31243093AF9A00DE35A4 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					A15D31313093AF9B00DE35A4 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A15D31243093AF9A00DE35A4;
+					};
+					A15D313B3093AF9C00DE35A4 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = A15D31243093AF9A00DE35A4;
+					};
+				};
+			};
+			buildConfigurationList = A15D31203093AF9A00DE35A4 /* Build configuration list for PBXProject "TonightsPick" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A15D311C3093AF9A00DE35A4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A15D31263093AF9A00DE35A4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A15D31243093AF9A00DE35A4 /* TonightsPick */,
+				A15D31313093AF9B00DE35A4 /* TonightsPickTests */,
+				A15D313B3093AF9C00DE35A4 /* TonightsPickUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A15D31233093AF9A00DE35A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				A15D31673093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf in Resources */,
+				A15D31683093B13600DE35A4 /* README.md in Resources */,
+				A15D31693093B13600DE35A4 /* design_info.txt in Resources */,
+				A15D316A3093B13600DE35A4 /* base-plan.txt in Resources */,
+			);
+		};
+		A15D31303093AF9B00DE35A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		A15D313A3093AF9C00DE35A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A15D31213093AF9A00DE35A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		A15D312E3093AF9B00DE35A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		A15D31383093AF9C00DE35A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A15D31343093AF9B00DE35A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A15D31243093AF9A00DE35A4 /* TonightsPick */;
+			targetProxy = A15D31333093AF9B00DE35A4 /* PBXContainerItemProxy */;
+		};
+		A15D313E3093AF9C00DE35A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A15D31243093AF9A00DE35A4 /* TonightsPick */;
+			targetProxy = A15D313D3093AF9C00DE35A4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A15D31423093AF9C00DE35A4 /* Debug configuration for PBXProject "TonightsPick" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A15D31433093AF9C00DE35A4 /* Release configuration for PBXProject "TonightsPick" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A15D31453093AF9C00DE35A4 /* Debug configuration for PBXNativeTarget "TonightsPick" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oskar.TonightsPick;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A15D31463093AF9C00DE35A4 /* Release configuration for PBXNativeTarget "TonightsPick" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oskar.TonightsPick;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A15D31483093AF9C00DE35A4 /* Debug configuration for PBXNativeTarget "TonightsPickTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oskar.TonightsPickTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TonightsPick.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TonightsPick";
+			};
+			name = Debug;
+		};
+		A15D31493093AF9C00DE35A4 /* Release configuration for PBXNativeTarget "TonightsPickTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oskar.TonightsPickTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TonightsPick.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TonightsPick";
+			};
+			name = Release;
+		};
+		A15D314B3093AF9C00DE35A4 /* Debug configuration for PBXNativeTarget "TonightsPickUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oskar.TonightsPickUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TonightsPick;
+			};
+			name = Debug;
+		};
+		A15D314C3093AF9C00DE35A4 /* Release configuration for PBXNativeTarget "TonightsPickUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oskar.TonightsPickUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TonightsPick;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A15D31203093AF9A00DE35A4 /* Build configuration list for PBXProject "TonightsPick" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A15D31423093AF9C00DE35A4 /* Debug configuration for PBXProject "TonightsPick" */,
+				A15D31433093AF9C00DE35A4 /* Release configuration for PBXProject "TonightsPick" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		A15D31443093AF9C00DE35A4 /* Build configuration list for PBXNativeTarget "TonightsPick" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A15D31453093AF9C00DE35A4 /* Debug configuration for PBXNativeTarget "TonightsPick" */,
+				A15D31463093AF9C00DE35A4 /* Release configuration for PBXNativeTarget "TonightsPick" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		A15D31473093AF9C00DE35A4 /* Build configuration list for PBXNativeTarget "TonightsPickTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A15D31483093AF9C00DE35A4 /* Debug configuration for PBXNativeTarget "TonightsPickTests" */,
+				A15D31493093AF9C00DE35A4 /* Release configuration for PBXNativeTarget "TonightsPickTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		A15D314A3093AF9C00DE35A4 /* Build configuration list for PBXNativeTarget "TonightsPickUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A15D314B3093AF9C00DE35A4 /* Debug configuration for PBXNativeTarget "TonightsPickUITests" */,
+				A15D314C3093AF9C00DE35A4 /* Release configuration for PBXNativeTarget "TonightsPickUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A15D311D3093AF9A00DE35A4 /* Project object */;
+	validationLevel = 1;
+}

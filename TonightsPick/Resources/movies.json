@@ -1,0 +1,22 @@
+[
+  {"id": "jaws-1975", "title": "Jaws", "year": 1975, "genres": ["Horror"], "streaming": ["Netflix"], "poster": "jaws", "trailer": null},
+  {"id": "alien-1979", "title": "Alien", "year": 1979, "genres": ["Horror", "Sci-Fi"], "streaming": ["Disney+"], "poster": "alien", "trailer": null},
+  {"id": "the-shining-1980", "title": "The Shining", "year": 1980, "genres": ["Horror", "Drama"], "streaming": ["Max"], "poster": "the_shining", "trailer": null},
+  {"id": "back-to-the-future-1985", "title": "Back to the Future", "year": 1985, "genres": ["Sci-Fi", "Comedy"], "streaming": ["Prime"], "poster": "back_to_the_future", "trailer": null},
+  {"id": "the-naked-gun-1988", "title": "The Naked Gun", "year": 1988, "genres": ["Comedy"], "streaming": ["SkyShowtime"], "poster": "the_naked_gun", "trailer": null},
+  {"id": "leprechaun-1993", "title": "Leprechaun", "year": 1993, "genres": ["Horror", "Comedy", "Fantasy"], "streaming": ["Prime"], "poster": "leprechaun", "trailer": null},
+  {"id": "scream-1996", "title": "Scream", "year": 1996, "genres": ["Horror"], "streaming": ["Netflix", "SkyShowtime"], "poster": "scream", "trailer": "scream_trailer"},
+  {"id": "shrek-2001", "title": "Shrek", "year": 2001, "genres": ["Fantasy", "Comedy"], "streaming": ["Netflix"], "poster": "shrek", "trailer": null},
+  {"id": "the-room-2003", "title": "The Room", "year": 2003, "genres": ["Drama", "Romance"], "streaming": ["Prime"], "poster": "the_room", "trailer": null},
+  {"id": "mean-girls-2004", "title": "Mean Girls", "year": 2004, "genres": ["Comedy"], "streaming": ["SkyShowtime"], "poster": "mean_girls", "trailer": null},
+  {"id": "superhero-movie-2008", "title": "Superhero Movie", "year": 2008, "genres": ["Comedy"], "streaming": ["Max"], "poster": "superhero_movie", "trailer": null},
+  {"id": "rubber-2010", "title": "Rubber", "year": 2010, "genres": ["Horror", "Comedy"], "streaming": ["Prime"], "poster": "rubber", "trailer": null},
+  {"id": "inception-2010", "title": "Inception", "year": 2010, "genres": ["Sci-Fi"], "streaming": ["Netflix", "Max"], "poster": "inception", "trailer": null},
+  {"id": "sharknado-2013", "title": "Sharknado", "year": 2013, "genres": ["Horror", "Comedy", "Sci-Fi"], "streaming": ["Prime"], "poster": "sharknado", "trailer": null},
+  {"id": "get-out-2017", "title": "Get Out", "year": 2017, "genres": ["Horror"], "streaming": ["SkyShowtime"], "poster": "get_out", "trailer": null},
+  {"id": "knives-out-2019", "title": "Knives Out", "year": 2019, "genres": ["Comedy", "Drama"], "streaming": ["Netflix"], "poster": "knives_out", "trailer": null},
+  {"id": "dune-2021", "title": "Dune", "year": 2021, "genres": ["Sci-Fi", "Drama"], "streaming": ["Max"], "poster": "dune", "trailer": null},
+  {"id": "violent-night-2022", "title": "Violent Night", "year": 2022, "genres": ["Comedy"], "streaming": ["SkyShowtime"], "poster": "violent_night", "trailer": null},
+  {"id": "barbie-2023", "title": "Barbie", "year": 2023, "genres": ["Comedy", "Fantasy"], "streaming": ["Max"], "poster": "barbie", "trailer": null},
+  {"id": "sidelined-2024", "title": "Sidelined: The QB and Me", "year": 2024, "genres": ["Romance", "Drama"], "streaming": ["Netflix"], "poster": "sidelined", "trailer": null}
+]
