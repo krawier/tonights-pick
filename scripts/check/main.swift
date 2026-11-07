@@ -1,6 +1,6 @@
 import Foundation
 
-// Paths are relative to the repo root (run via scripts/check.sh)
+// paths are relative to the repo root (run via scripts/check.sh)
 let moviesURL = URL(fileURLWithPath: "TonightsPick/Resources/movies.json")
 let saveURL = FileManager.default.temporaryDirectory.appendingPathComponent("tonights-pick-check.json")
 try? FileManager.default.removeItem(at: saveURL)   // clean start
@@ -12,6 +12,7 @@ print("Loaded \(store.movies.count) movies")
 var filter = MovieFilter()
 filter.genres = ["Horror"]
 filter.eras = ["90s"]
+filter.streaming = ["Netflix"]
 print("90s horror:", store.movies.filter { filter.matches($0) }.map(\.title))
 
 // 2. Watchlist and saving
@@ -22,6 +23,6 @@ store.markWatched("rubber-2010")
 print("Watchlist:", store.watchlist.map(\.title))
 print("Watched:", store.watched.map(\.title))
 
-// New store with the same save file: did the data survive?
+// did the data survive?
 let reloaded = try MovieStore(moviesURL: moviesURL, saveURL: saveURL)
 print("After reload:", reloaded.watchlist.map(\.title), reloaded.watched.map(\.title))
