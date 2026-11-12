@@ -8,59 +8,61 @@ struct HomeView: View {
     }
 
     var body: some View {
-        ZStack {
-            Color.appBackground.ignoresSafeArea()
+        NavigationStack {
+            ZStack {
+                Color.appBackground.ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 16) {
-                // Title
-                Text("Tonight's Pick")
-                    .font(.subheadline.bold())
-                    .foregroundStyle(Color.appRed)
-                Text("What are we watching tonight?")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 16) {
+                    // Title
+                    Text("Tonight's Pick")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(Color.appRed)
+                    Text("What are we watching tonight?")
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(.white)
 
-                chipSection("Genre", options: viewModel.genreOptions, category: .genre)
-                chipSection("Era", options: viewModel.eraOptions, category: .era)
-                chipSection("Streaming", options: viewModel.streamingOptions, category: .streaming)
+                    chipSection("Genre", options: viewModel.genreOptions, category: .genre)
+                    chipSection("Era", options: viewModel.eraOptions, category: .era)
+                    chipSection("Streaming", options: viewModel.streamingOptions, category: .streaming)
 
-                Text("\(viewModel.matchingCount) movies match")
-                    .font(.footnote)
-                    .foregroundStyle(.gray)
+                    Text("\(viewModel.matchingCount) movies match")
+                        .font(.footnote)
+                        .foregroundStyle(.gray)
 
-                Spacer()
+                    Spacer()
 
-                // Swipe It
-                Button {
-                    print(viewModel.filter)
-                } label: {
-                    HStack {
-                        Text("Swipe It!")
-                            .font(.title3.bold())
-                        Spacer()
-                        Image(systemName: "movieclapper.fill")
+                    // Swipe It
+                    NavigationLink {
+                        SwipeView()
+                    } label: {
+                        HStack {
+                            Text("Swipe It!")
+                                .font(.title3.bold())
+                            Spacer()
+                            Image(systemName: "movieclapper.fill")
+                        }
+                        .foregroundStyle(.white)
+                        .padding()
+                        .background(Color.appRed, in: .rect(cornerRadius: 16))
                     }
-                    .foregroundStyle(.white)
-                    .padding()
-                    .background(Color.appRed, in: .rect(cornerRadius: 16))
-                }
 
-                // Spin It
-                Button {
-                    print("spin")
-                } label: {
-                    HStack {
-                        Text("Spin It!")
-                            .font(.title3.bold())
-                        Spacer()
-                        Image(systemName: "dice.fill")
+                    // Spin It
+                    Button {
+                        print("spin")
+                    } label: {
+                        HStack {
+                            Text("Spin It!")
+                                .font(.title3.bold())
+                            Spacer()
+                            Image(systemName: "dice.fill")
+                        }
+                        .foregroundStyle(.white)
+                        .padding()
+                        .background(Color.appGrey, in: .rect(cornerRadius: 16))
                     }
-                    .foregroundStyle(.white)
-                    .padding()
-                    .background(Color.appGrey, in: .rect(cornerRadius: 16))
                 }
+                .padding()
             }
-            .padding()
         }
     }
 
