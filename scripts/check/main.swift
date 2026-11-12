@@ -26,3 +26,12 @@ print("Watched:", store.watched.map(\.title))
 // did the data survive?
 let reloaded = try MovieStore(moviesURL: moviesURL, saveURL: saveURL)
 print("After reload:", reloaded.watchlist.map(\.title), reloaded.watched.map(\.title))
+
+// 3. HomeViewModel
+let home = HomeViewModel(store: store)
+home.toggle("Horror", in: .genre)
+home.toggle("90s", in: .era)
+print("Home matches:", home.matchingCount, home.matchingMovies.map(\.title))
+
+home.toggle("90s", in: .era)   // deselect the era chip
+print("After deselecting 90s:", home.matchingCount)

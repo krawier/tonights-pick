@@ -1,113 +1,92 @@
-//
-//  HomeView.swift
-//  TonightsPick
-//
-//  Created by stud on 05/11/2026.
-//
 import SwiftUI
-struct HomeView: View{
-    
-    private let genre_options = ["Horror", "Comedy", "Drama", "Sc-Fi", "Fantasy", "Romance"]
-    private let era_options = ["70s", "80s", "90s", "00s", "10s", "20s"]
-    private let streaming_options = ["Netflix", "Disney+", "Max", "Prime", "SkyShowtime"]
-    
-    @State private var selected: Set<String> = []
-    
-    var body: some View{
-        
-        ZStack{
-            
-            Color.appBackground.ignoresSafeArea();
-            
-            VStack(alignment: .leading, spacing: 16){
-                //Title up left
+
+struct HomeView: View {
+    @State private var viewModel: HomeViewModel
+
+    init(store: MovieStore) {
+        _viewModel = State(initialValue: HomeViewModel(store: store))
+    }
+
+    var body: some View {
+        ZStack {
+            Color.appBackground.ignoresSafeArea()
+
+            VStack(alignment: .leading, spacing: 16) {
+                // Title
                 Text("Tonight's Pick")
                     .font(.subheadline.bold())
                     .foregroundStyle(Color.appRed)
                 Text("What are we watching tonight?")
                     .font(.largeTitle.bold())
                     .foregroundStyle(.white)
-                
-                //Genre
-                Text("Genre")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                
-                LazyVGrid(columns: [GridItem(.adaptive(minimum:100))], spacing: 8){
-                    ForEach(genre_options, id: \.self){genre in
-                        chip(genre)
-                    }
-                }
-                //Era
-                Text("Era")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                
-                LazyVGrid(columns: [GridItem(.adaptive(minimum:100))], spacing: 8){
-                    ForEach(era_options, id: \.self){era in
-                        chip(era)
-                    }
-                }
-                //Streaming
-                Text("Streaming")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                
-                LazyVGrid(columns: [GridItem(.adaptive(minimum:100))], spacing: 8){
-                    ForEach(streaming_options, id: \.self){stream in
-                        chip(stream)
-                    }
-                }
-                
+
+                chipSection("Genre", options: viewModel.genreOptions, category: .genre)
+                chipSection("Era", options: viewModel.eraOptions, category: .era)
+                chipSection("Streaming", options: viewModel.streamingOptions, category: .streaming)
+
+                Text("\(viewModel.matchingCount) movies match")
+                    .font(.footnote)
+                    .foregroundStyle(.gray)
+
                 Spacer()
-                //SwipeIt!
-                Button{
-                    print("\(selected)")
+
+                // Swipe It
+                Button {
+                    print(viewModel.filter)
                 } label: {
-                    HStack{
-                        Text("SwipeIt!")
+                    HStack {
+                        Text("Swipe It!")
                             .font(.title3.bold())
-                            
                         Spacer()
-                        Image(systemName: "movieclapper.fill" )
+                        Image(systemName: "movieclapper.fill")
                     }
                     .foregroundStyle(.white)
                     .padding()
                     .background(Color.appRed, in: .rect(cornerRadius: 16))
                 }
-                
-               
-                //SpinIt!
-                Button{
-                    print("watchlist")
+
+                // Spin It
+                Button {
+                    print("spin")
                 } label: {
-                    HStack{
-                        Text("SpinIt!")
+                    HStack {
+                        Text("Spin It!")
                             .font(.title3.bold())
-                            
                         Spacer()
-                        Image(systemName: "dice.fill" )
+                        Image(systemName: "dice.fill")
                     }
                     .foregroundStyle(.white)
                     .padding()
-                    .background(Color.appRed, in: .rect(cornerRadius: 16))
+                    .background(Color.appGrey, in: .rect(cornerRadius: 16))
                 }
-                
-                
-                
             }
             .padding()
         }
-        
     }
-    
-    private func chip(_ option: String)-> some View{
-        let isOn = selected.contains(option)
-        return Button {
-            withAnimation(.easeInOut(duration: 0.15)){
-                if isOn {selected.remove(option)} else {selected.insert(option)}
+
+    // One category: title + grid of chips
+    private func chipSection(_ title: String, options: [String], category: FilterCategory) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(.white)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))], spacing: 8) {
+                ForEach(options, id: \.self) { option in
+                    chip(option, category: category)
+                }
             }
-        }label: {
+        }
+    }
+
+    // One chip: asks the ViewModel if it's selected and tells it when tapped
+    private func chip(_ option: String, category: FilterCategory) -> some View {
+        let isOn = viewModel.isSelected(option, in: category)
+        return Button {
+            withAnimation(.easeInOut(duration: 0.15)) {
+                viewModel.toggle(option, in: category)
+            }
+        } label: {
             Text(option)
                 .font(.footnote.bold())
                 .foregroundStyle(.white)
@@ -116,9 +95,8 @@ struct HomeView: View{
                 .background(isOn ? Color.appRed : Color.appGrey, in: .capsule)
         }
     }
-    
 }
 
-#Preview{
-    HomeView()
+#Preview {
+    HomeView(store: .preview)
 }

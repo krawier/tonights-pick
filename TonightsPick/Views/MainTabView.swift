@@ -7,12 +7,15 @@
 
 import SwiftUI
 struct MainTabView: View {
+
+    let store: MovieStore
+
     var body: some View{
         
         TabView{
             
             Tab("Home", systemImage: "house.fill"){
-                HomeView()
+                HomeView(store: store)
             }
             Tab("Taste", systemImage: "popcorn.fill"){
                 //TasteView() TODO
@@ -34,5 +37,5 @@ struct MainTabView: View {
 }
 
 #Preview{
-    MainTabView()
+    MainTabView(store: .preview)
 }
