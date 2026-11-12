@@ -18,12 +18,10 @@ struct MainTabView: View {
                 HomeView(store: store)
             }
             Tab("Taste", systemImage: "popcorn.fill"){
-                //TasteView() TODO
-                Text("Taste - coming soon")
+                TasteView()
             }
             Tab("Watchlist", systemImage: "film.stack"){
-                //WatchlistView() TODO
-                Text("Watchlist - coming soon")
+                WatchlistView()
             }
             
         }
