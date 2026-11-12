@@ -2,10 +2,10 @@ import SwiftUI
 
 struct SwipeView: View {
     // Mock data – later this comes from SwipeViewModel
-    private let mockMovies = [
-        ("Movie title 1", "1996 · Horror"),
-        ("Movie title 2", "2010 · Comedy"),
-        ("Movie title 3", "1985 · Sci-Fi"),
+   private let mockMovies = [
+        ("scream", "Scream", "1996 · Horror"),
+        ("rubber", "Rubber", "2010 · Horror, Comedy"),
+        ("leprechaun", "Leprechaun", "1993 · Horror"),
     ]
 
     @State private var index = 0
@@ -28,7 +28,7 @@ struct SwipeView: View {
                 }
 
                 if index < mockMovies.count {
-                    card(title: mockMovies[index].0, meta: mockMovies[index].1)
+                   card(poster: mockMovies[index].0, title: mockMovies[index].1, meta: mockMovies[index].2)
                         .offset(offset)
                         .rotationEffect(.degrees(offset.width / 20))
                         .gesture(drag)
@@ -82,27 +82,32 @@ struct SwipeView: View {
     }
 
     // The movie card (placeholder poster for now)
-    private func card(title: String, meta: String) -> some View {
-        RoundedRectangle(cornerRadius: 24)
-            .fill(Color.appGrey)
-            .overlay {
-                Image(systemName: "film")
-                    .font(.system(size: 80))
-                    .foregroundStyle(.white.opacity(0.3))
-            }
-            .overlay(alignment: .bottomLeading) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                        .font(.title.bold())
-                    Text(meta)
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.7))
+    private func card(poster: String, title: String, meta: String) -> some View {
+            Color.appGrey                                   // placeholder if the image is missing
+                .aspectRatio(2.0 / 3.0, contentMode: .fit)
+                .overlay {
+                    Image(poster)
+                        .resizable()
+                        .scaledToFill()
                 }
-                .foregroundStyle(.white)
-                .padding(20)
-            }
-            .aspectRatio(2.0 / 3.0, contentMode: .fit)
-    }
+                .overlay {
+                    // dark fade at the bottom so the white text stays readable
+                    LinearGradient(colors: [.clear, .black.opacity(0.8)],
+                                startPoint: .center, endPoint: .bottom)
+                }
+                .overlay(alignment: .bottomLeading) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(title)
+                            .font(.title.bold())
+                        Text(meta)
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
+                    .foregroundStyle(.white)
+                    .padding(20)
+                }
+                .clipShape(.rect(cornerRadius: 24))
+        }
 
     // Round button with an SF Symbol
     private func actionButton(_ symbol: String, color: Color, size: CGFloat, action: @escaping () -> Void) -> some View {
