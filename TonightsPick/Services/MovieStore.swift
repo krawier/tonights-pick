@@ -1,5 +1,7 @@
 import Foundation
+import Observation
 
+@Observable
 final class MovieStore {
     private(set) var movies: [Movie] = []
     private(set) var saved: [SavedMovie] = []
@@ -15,12 +17,12 @@ final class MovieStore {
 
     // MARK: - Lists for screens
 
-    /// Watchlist screen and the wheel (Spin It)
+    /// watchlist screen and the wheel (Spin It)
     var watchlist: [Movie] {
         savedMovies(with: .toWatch)
     }
 
-    /// Taste screen, most recently watched first
+    /// taste screen, most recently watched first
     var watched: [Movie] {
         savedMovies(with: .watched)
     }
@@ -35,7 +37,7 @@ final class MovieStore {
 
     // MARK: - Changes
 
-    /// ♥ in Swipe. Does nothing if the movie is already saved (one entry per movie).
+    /// heart in Swipe. Does nothing if the movie is already saved (one entry per movie).
     func addToWatchlist(_ movieId: String) {
         guard status(of: movieId) == nil else { return }
         saved.append(SavedMovie(movieId: movieId, status: .toWatch, updatedAt: Date()))

@@ -2,8 +2,10 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var viewModel: HomeViewModel
-
+    private let store: MovieStore
+    
     init(store: MovieStore) {
+        self.store = store
         _viewModel = State(initialValue: HomeViewModel(store: store))
     }
 
@@ -33,7 +35,7 @@ struct HomeView: View {
 
                     // Swipe It
                     NavigationLink {
-                        SwipeView()
+                        SwipeView(store: store, pool: viewModel.matchingMovies)
                     } label: {
                         HStack {
                             Text("Swipe It!")

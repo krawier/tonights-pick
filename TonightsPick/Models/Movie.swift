@@ -13,4 +13,8 @@ struct Movie: Identifiable, Codable {
         let decade = (year / 10 * 10) % 100
         return decade == 0 ? "00s" : "\(decade)s"
     }
+
+    var meta: String {
+    "\(year) · \(genres.joined(separator: ", "))"
+    }
 }

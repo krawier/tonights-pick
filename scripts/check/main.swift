@@ -35,3 +35,19 @@ print("Home matches:", home.matchingCount, home.matchingMovies.map(\.title))
 
 home.toggle("90s", in: .era)   // deselect the era chip
 print("After deselecting 90s:", home.matchingCount)
+
+// 4. SwipeViewModel
+let swipe = SwipeViewModel(store: store, pool: home.matchingMovies)
+print("Deck size:", swipe.deck.count)
+swipe.handle(.like)
+swipe.handle(.nope)
+swipe.handle(.star)
+print("Pick:", swipe.pick?.title ?? "none")
+print("Watchlist now:", store.watchlist.map(\.title))
+
+// 5. WatchlistViewModel
+let watchlistVM = WatchlistViewModel(store: store)
+if let first = watchlistVM.movies.first {
+    watchlistVM.markWatched(first)
+}
+print("Watchlist after watching one:", watchlistVM.movies.map(\.title))
