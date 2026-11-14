@@ -74,54 +74,61 @@ struct WatchlistView: View {
     }
 
     
-private func row(_ movie: MockMovie)-> some View{
-    HStack(spacing: 16){
-        
-        Color.appGrey
-            .frame(width: 60, height: 90)
-            .overlay{
-                Image(movie.poster)
-                    .resizable()
-                    .scaledToFit()
+    private func row(_ movie: MockMovie) -> some View {
+        HStack(spacing: 16) {
+            // Small poster
+            Color.appGrey
+                .frame(width: 60, height: 90)
+                .overlay {
+                    Image(movie.poster)
+                        .resizable()
+                        .scaledToFill()
+                }
+                .clipShape(.rect(cornerRadius: 8))
+
+            // Title and info
+            VStack(alignment: .leading, spacing: 4) {
+                Text(movie.title)
+                    .font(.headline.bold())
+                    .foregroundStyle(.white)
+                Text(movie.meta)
+                    .font(.subheadline)
+                    .foregroundStyle(.gray)
             }
-            .clipShape(.rect(cornerRadius: 8))
-        
-        VStack(alignment: .leading, spacing: 4){
-            Text(movie.title)
-                .font(.headline.bold())
-                .foregroundStyle(.white)
-            Text(movie.meta)
-                .font(.subheadline)
-                .foregroundStyle(.gray)
-            
+
             Spacer()
-            
-            Button{
-                
-                
+
+            // Mark as watched
+            Button {
                 print("watched: \(movie.title)")
                 remove(movie)
-                
+            } label: {
+                Image(systemName: "eye.fill")
+                    .font(.title3)
+                    .foregroundStyle(.white)
             }
-            
-            
+
+            // Remove from watchlist
+            Button {
+                print("removed: \(movie.title)")
+                remove(movie)
+            } label: {
+                Image(systemName: "minus.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(Color.appRed)
+            }
         }
-        
+        .padding(12)
+        .background(Color.appGrey.opacity(0.5), in: .rect(cornerRadius: 16))
     }
-}
 
-
-
-private func remove(_ movie: MockMovie){
-    
-    withAnimation{
-        movies.removeAll { $0.id == movie.id}
+    private func remove(_ movie: MockMovie) {
+        withAnimation {
+            movies.removeAll { $0.id == movie.id }
+        }
     }
-    
-}
 
-
-
+}  
 
 #Preview {
     WatchlistView()

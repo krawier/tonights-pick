@@ -58,7 +58,7 @@ struct HomeView: View {
                         }
                         .foregroundStyle(.white)
                         .padding()
-                        .background(Color.appGrey, in: .rect(cornerRadius: 16))
+                        .background(Color.appRed, in: .rect(cornerRadius: 16))
                     }
                 }
                 .padding()
