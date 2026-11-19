@@ -19,6 +19,17 @@ private struct MockMovie: Identifiable {
 struct TasteView: View {
     
     //some mock data i will need TasteViewModel (store.taste?)
+    @State private var movies = [
+        
+        MockMovie(id: "1", poster: "scream", title: "Scream", meta: "1996 ; Horror" ),
+        MockMovie(id: "2", poster: "leprechaun", title: "Leprechaun", meta: "1993 ; Horror" ),
+        MockMovie(id: "3", poster: "rubber", title: "Rubber", meta: "2010 ; Horror, Comedy" ),
+        MockMovie(id: "4", poster: "Sharknado", title: "Sharknado", meta: "2013 ; Sci-Fi" ),
+        MockMovie(id: "5", poster: "the_room", title: "The Room", meta: "2003 ; Drama" ),
+        
+        
+        
+    ]
     
     var body: some View{
         ZStack{
@@ -26,64 +37,61 @@ struct TasteView: View {
             
             VStack(alignment: .leading, spacing: 16) {
                 
-                Text("Taste")
+                Text("Do you know your taste?")
                     .font(.largeTitle.bold())
                     .foregroundStyle(Color.appRed)
                     .padding(.leading, 8)
                 
                 
+                    
+                    
+                                        
+                VStack(){
+                    
+                    Text("Your top genres:")
+                        .font(.title3.bold())
+                    
+
+                }
+                    .foregroundStyle(.white)
+                    .padding()
+                    .background(Color.appGrey, in: .rect(cornerRadius: 16))
                 
+                
+                
+                VStack(){
+                    
+                    Text("You're a:")
+                        .font(.title3.bold())
+                    
+                    HStack(){
+                        
+                        Image(systemName: "recordingtape")
+                            .foregroundStyle(Color.appRed)
+                        Text("90s kid")
+                            .font(.title.bold())
+                            .foregroundStyle(Color.appYellow)
+                        Image(systemName: "recordingtape")
+                            .foregroundStyle(Color.appRed)
+                    }
+                    
+
+                }
+                    .foregroundStyle(.white)
+                    .padding()
+                    .background(Color.appGrey, in: .rect(cornerRadius: 16))
+                
+                
+                
+                Text("Movies watched: ")
+                    .font(.title.bold())
+                    .foregroundStyle(.white)
             }
             .padding()
         }
     }
     
 }
-//private func row(_ movie: MockMovie)-> some View{
-//    HStack(spacing: 16){
-//        
-//        Color.appGrey
-//            .frame(width: 60, height: 90)
-//            .overlay{
-//                Image(movie.poster)
-//                    .resizable()
-//                    .scaledToFit()
-//            }
-//            .clipShape(.rect(cornerRadius: 8))
-//        
-//        VStack(alignment: .leading, spacing: 4){
-//            Text(movie.title)
-//                .font(.headline.bold())
-//                .foregroundStyle(.white)
-//            Text(movie.meta)
-//                .font(.subheadline)
-//                .foregroundStyle(.gray)
-//            
-//            Spacer()
-//            
-//            Button{
-//                
-//                
-//                print("watched: \(movie.title)")
-//                remove(movie)
-//                
-//            }
-//            
-//            
-//        }
-//        
-//    }
-//}
-//
-//
-//
-//private func remove(_ movie: MockMovie){
-//    
-//    withAnimation{
-//        movies.removeAll { $0.id == movie.id}
-//    }
-//    
-//}
 
 
 

@@ -128,7 +128,7 @@ struct WatchlistView: View {
         }
     }
 
-}  
+}
 
 #Preview {
     WatchlistView()
