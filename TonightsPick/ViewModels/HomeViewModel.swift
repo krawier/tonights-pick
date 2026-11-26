@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Which group of chips on the Home screen
+// Which group of chips on the Home screen
 enum FilterCategory {
     case genre, era, streaming
 }
@@ -19,7 +19,6 @@ final class HomeViewModel {
         self.store = store
     }
 
-    // MARK: - Chips
 
     func isSelected(_ option: String, in category: FilterCategory) -> Bool {
         switch category {
@@ -39,19 +38,19 @@ final class HomeViewModel {
 
     // MARK: - Results
 
-    /// Movies that match the selected chips (the pool for Swipe It)
+    // Movies that match the selected chips (the pool for Swipe It)
     var matchingMovies: [Movie] {
         store.movies.filter { filter.matches($0) }
     }
 
-    /// For the "X movies match" label under the chips
+    // For the "X movies match" label under the chips
     var matchingCount: Int {
         matchingMovies.count
     }
 }
 
 private extension Set {
-    /// Adds the element if it's missing, removes it if it's there
+    // Adds the element if it's missing, removes it if it's there
     mutating func toggle(_ element: Element) {
         if contains(element) { remove(element) } else { insert(element) }
     }
