@@ -1,5 +1,5 @@
 //
-//  WatchlistView.swift
+//  TasteView.swift
 //  TonightsPick
 //
 //  Created by stud on 12/11/2026.
@@ -90,7 +90,43 @@ struct TasteView: View {
     
     
     private var eraCard: some View{
-        
+        VStack(alignment: .leading, spacing: 8) {
+            Text("You're a:")
+                .font(.title3.bold())
+            
+            if let era = viewModel.topEra {
+                
+                HStack(spacing: 16){
+                    Image(systemName: eraSymbol(era))
+                        .foregroundStyle(Color.appRed)
+                    Text("\(era) kid")
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(Color.appYellow)
+                    Image(systemName: eraSymbol(era))
+                        .foregroundStyle(Color.appRed)
+                }
+                .font(.title)
+                .frame(maxWidth: .infinity)
+                
+            }
+        }
+        .foregroundStyle(.white)
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.appGrey, in: .rect(cornerRadius: 16))
+    }
+    private func eraSymbol(_ era: String) -> String {
+        switch era{
+            
+        case "70s" : "record.cirlce"
+        case "80s" : "radio"
+        case "90s" : "recordingtape"
+        case "00s" : "opticaldisc"
+        case "10s" : "iphone"
+        case "20s" : "tv"
+        default: "film"
+            
+        }
     }
     
     private var watchedGrid: some View{
@@ -98,7 +134,17 @@ struct TasteView: View {
     }
     
     private var emptyState: some View{
-        
+        VStack(spacing: 8){
+            Image(systemName: "popcorn")
+                .font(.system(size: 48))
+                .foregroundStyle(Color.appRed)
+            Text("No movies watched yet")
+                .font(.title3.bold())
+                .foregroundStyle(.white)
+            Text("Mark movies as watched to see your taste")
+                .font(.subheadline.bold())
+                .foregroundStyle(Color.appRed)
+        }
     }
 
 
@@ -106,5 +152,7 @@ struct TasteView: View {
 
 
 #Preview {
+    let store = MovieStore.preview
+    
     TasteView()
 }
