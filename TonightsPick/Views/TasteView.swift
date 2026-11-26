@@ -18,22 +18,14 @@ private struct MockMovie: Identifiable {
 
 struct TasteView: View {
     
-    //some mock data i will need TasteViewModel (store.taste?)
-    @State private var movies = [
-        
-        MockMovie(id: "1", poster: "scream", title: "Scream", meta: "1996 ; Horror" ),
-        MockMovie(id: "2", poster: "leprechaun", title: "Leprechaun", meta: "1993 ; Horror" ),
-        MockMovie(id: "3", poster: "rubber", title: "Rubber", meta: "2010 ; Horror, Comedy" ),
-        MockMovie(id: "4", poster: "Sharknado", title: "Sharknado", meta: "2013 ; Sci-Fi" ),
-        MockMovie(id: "5", poster: "the_room", title: "The Room", meta: "2003 ; Drama" ),
-        
-        
-        
-    ]
+    @State private var viewModel: TasteViewModel
     
     init(store: MovieStore){
         _viewModel = State(initialValue: TasteViewModel(store: store))
     }
+    
+    private let barColors: [Color] = [.appRed, .appYellow, .appGrey]
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 3)
     
     var body: some View{
         ZStack{
@@ -41,61 +33,74 @@ struct TasteView: View {
             
             VStack(alignment: .leading, spacing: 16) {
                 
-                Text("Do you know your taste?")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(Color.appRed)
-                    .padding(.leading, 8)
                 
-                
+                ScrollView{
                     
-                    
-                                        
-                VStack(){
-                    
-                    Text("Your top genres:")
-                        .font(.title3.bold())
-                    
-
-                }
-                    .foregroundStyle(.white)
-                    .padding()
-                    .background(Color.appGrey, in: .rect(cornerRadius: 16))
-                
-                
-                
-                VStack(){
-                    
-                    Text("You're a:")
-                        .font(.title3.bold())
-                    
-                    HStack(){
-                        
-                        Image(systemName: "recordingtape")
-                            .foregroundStyle(Color.appRed)
-                        Text("90s kid")
-                            .font(.title.bold())
-                            .foregroundStyle(Color.appYellow)
-                        Image(systemName: "recordingtape")
-                            .foregroundStyle(Color.appRed)
+                    Text("Do you know your taste?")
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(Color.appRed)
+                        .padding(.leading, 8)
+                    if viewModel.watched.isEmpty {
+                        emptyState
+                    }else {
+                        genresCard
+                        eraCard
+                        watchedGrid
                     }
                     
-
+                    
                 }
-                    .foregroundStyle(.white)
-                    .padding()
-                    .background(Color.appGrey, in: .rect(cornerRadius: 16))
+                .padding()
                 
                 
-                
-                Text("Movies watched: ")
-                    .font(.title.bold())
-                    .foregroundStyle(.white)
             }
-            .padding()
         }
     }
     
-}
+    private var genresCard: some View{
+        
+        VStack(alignment: .leading, spacing: 16){
+            
+            Text("Your top genres:")
+                .font(.title.bold())
+            
+            ForEach(Array(viewModel.topGenres.enumerated()), id: \.element.id){index, genre in
+                HStack(spacing: 12){
+                    Capsule()
+                        .fill(barColors[index % barColors.count])
+                        .frame(width: barWidth(for: genre), height: 14 )
+                    Text(genre.name)
+                        .font(index == 0 ? .headline : .subheadline)
+                }
+            }
+            
+        }
+        .foregroundStyle(.white)
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.appGrey, in: .rect(cornerRadius: 16))
+        
+    }
+    
+    private func barWidth(for genre: GenreStat) -> CGFloat {
+        
+        let ratio = CGFloat(genre.count) / CGFloat(viewModel.maxGenreCount)
+        return max(24, 180 * ratio)
+    }
+    
+    
+    private var eraCard: some View{
+        
+    }
+    
+    private var watchedGrid: some View{
+        
+    }
+    
+    private var emptyState: some View{
+        
+    }
+
 
 
 
