@@ -51,3 +51,8 @@ if let first = watchlistVM.movies.first {
     watchlistVM.markWatched(first)
 }
 print("Watchlist after watching one:", watchlistVM.movies.map(\.title))
+
+// 6. TasteViewModel
+let taste = TasteViewModel(store: store)
+print("Top genres:", taste.topGenres.map { "\($0.name) \($0.count)" })
+print("You're a:", taste.topEra ?? "nobody yet")
