@@ -31,6 +31,10 @@ struct TasteView: View {
         
     ]
     
+    init(store: MovieStore){
+        _viewModel = State(initialValue: TasteViewModel(store: store))
+    }
+    
     var body: some View{
         ZStack{
             Color.appBackground.ignoresSafeArea()
