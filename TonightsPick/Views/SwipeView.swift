@@ -3,59 +3,68 @@ import SwiftUI
 struct SwipeView: View {
     @State private var viewModel: SwipeViewModel
     @State private var offset: CGSize = .zero
+    private let store: MovieStore
 
     init(store: MovieStore, pool: [Movie]) {
+        self.store = store
         _viewModel = State(initialValue: SwipeViewModel(store: store, pool: pool))
     }
-
+    
     var body: some View {
-        ZStack {
-            Color.appBackground.ignoresSafeArea()
+        if let pick = viewModel.pick{
+            TonigthsPickView(movie: pick, source: .swipe, store: store)
+        }else {
+            
+            ZStack {
+                Color.appBackground.ignoresSafeArea()
 
-            VStack(spacing: 20) {
-                // Top bar
-                HStack {
-                    Text("Swipe It")
-                        .font(.headline)
-                        .foregroundStyle(Color.appRed)
-                    Spacer()
-                    Text(viewModel.progress)
-                        .font(.subheadline)
-                        .foregroundStyle(.gray)
-                }
-
-                if let movie = viewModel.current {
-                    card(poster: movie.poster, title: movie.title, meta: movie.meta)
-                        .offset(offset)
-                        .rotationEffect(.degrees(offset.width / 20))
-                        .gesture(drag)
-
-                    // Buttons
-                    HStack(spacing: 32) {
-                        actionButton("xmark", color: .red, size: 64) {
-                            swipe(.nope, to: CGSize(width: -600, height: 0))
-                        }
-                        actionButton("star.fill", color: .cyan, size: 52) {
-                            swipe(.star, to: CGSize(width: 0, height: -900))
-                        }
-                        actionButton("heart.fill", color: .green, size: 64) {
-                            swipe(.like, to: CGSize(width: 600, height: 0))
-                        }
+                VStack(spacing: 20) {
+                    // Top bar
+                    HStack {
+                        Text("Swipe It")
+                            .font(.headline)
+                            .foregroundStyle(Color.appRed)
+                        Spacer()
+                        Text(viewModel.progress)
+                            .font(.subheadline)
+                            .foregroundStyle(.gray)
                     }
-                } else {
-                    // Round over – temporary until the Tonight's Pick screen exists
-                    Spacer()
-                    Text("Tonight's pick:")
-                        .foregroundStyle(.gray)
-                    Text(viewModel.pick?.title ?? "No movies match your filters")
-                        .font(.title.bold())
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.center)
-                    Spacer()
+
+                    if let movie = viewModel.current {
+                        card(poster: movie.poster, title: movie.title, meta: movie.meta)
+                            .offset(offset)
+                            .rotationEffect(.degrees(offset.width / 20))
+                            .gesture(drag)
+
+                        // Buttons
+                        HStack(spacing: 32) {
+                            actionButton("xmark", color: .red, size: 64) {
+                                swipe(.nope, to: CGSize(width: -600, height: 0))
+                            }
+                            actionButton("star.fill", color: .cyan, size: 52) {
+                                swipe(.star, to: CGSize(width: 0, height: -900))
+                            }
+                            actionButton("heart.fill", color: .green, size: 64) {
+                                swipe(.like, to: CGSize(width: 600, height: 0))
+                            }
+                        }
+                    } else {
+                        // Round over – temporary until the Tonight's Pick screen exists
+                        Spacer()
+                        Text("Tonight's pick:")
+                            .foregroundStyle(.gray)
+                        Text(viewModel.pick?.title ?? "No movies match your filters")
+                            .font(.title.bold())
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                        Spacer()
+                    }
                 }
+                .padding()
             }
-            .padding()
+            
         }
+        
     }
 
     // Drag the card with a finger; far enough = swipe, otherwise snap back
