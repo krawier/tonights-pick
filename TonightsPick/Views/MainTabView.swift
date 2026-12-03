@@ -21,7 +21,7 @@ struct MainTabView: View {
                 TasteView(store: store)
             }
             Tab("Watchlist", systemImage: "film.stack"){
-                WatchlistView(store: store)
+                WatchlistView()
             }
             
         }
