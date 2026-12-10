@@ -7,10 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A15D31673093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf in Resources */ = {isa = PBXBuildFile; fileRef = A15D31643093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf */; };
-		A15D31683093B13600DE35A4 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = A15D31663093B13600DE35A4 /* README.md */; };
-		A15D31693093B13600DE35A4 /* design_info.txt in Resources */ = {isa = PBXBuildFile; fileRef = A15D31633093B13600DE35A4 /* design_info.txt */; };
-		A15D316A3093B13600DE35A4 /* base-plan.txt in Resources */ = {isa = PBXBuildFile; fileRef = A15D31623093B13600DE35A4 /* base-plan.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,11 +30,6 @@
 		A15D31253093AF9A00DE35A4 /* TonightsPick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TonightsPick.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A15D31323093AF9B00DE35A4 /* TonightsPickTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TonightsPickTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A15D313C3093AF9C00DE35A4 /* TonightsPickUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TonightsPickUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		A15D31613093B13600DE35A4 /* backend */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = backend; sourceTree = "<group>"; };
-		A15D31623093B13600DE35A4 /* base-plan.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "base-plan.txt"; sourceTree = "<group>"; };
-		A15D31633093B13600DE35A4 /* design_info.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = design_info.txt; sourceTree = "<group>"; };
-		A15D31643093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = Tonights_Pick_App_desc_krawczyk_284208.pdf; sourceTree = "<group>"; };
-		A15D31663093B13600DE35A4 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -81,9 +72,6 @@
 		A15D311C3093AF9A00DE35A4 = {
 			isa = PBXGroup;
 			children = (
-				A15D31613093B13600DE35A4 /* backend */,
-				A15D31653093B13600DE35A4 /* docs */,
-				A15D31663093B13600DE35A4 /* README.md */,
 				A15D31273093AF9A00DE35A4 /* TonightsPick */,
 				A15D31353093AF9B00DE35A4 /* TonightsPickTests */,
 				A15D313F3093AF9C00DE35A4 /* TonightsPickUITests */,
@@ -99,16 +87,6 @@
 				A15D313C3093AF9C00DE35A4 /* TonightsPickUITests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		A15D31653093B13600DE35A4 /* docs */ = {
-			isa = PBXGroup;
-			children = (
-				A15D31623093B13600DE35A4 /* base-plan.txt */,
-				A15D31633093B13600DE35A4 /* design_info.txt */,
-				A15D31643093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf */,
-			);
-			path = docs;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -222,10 +200,6 @@
 		A15D31233093AF9A00DE35A4 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-				A15D31673093B13600DE35A4 /* Tonights_Pick_App_desc_krawczyk_284208.pdf in Resources */,
-				A15D31683093B13600DE35A4 /* README.md in Resources */,
-				A15D31693093B13600DE35A4 /* design_info.txt in Resources */,
-				A15D316A3093B13600DE35A4 /* base-plan.txt in Resources */,
 			);
 		};
 		A15D31303093AF9B00DE35A4 /* Resources */ = {
