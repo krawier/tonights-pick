@@ -9,12 +9,11 @@ struct SwipeView: View {
         self.store = store
         _viewModel = State(initialValue: SwipeViewModel(store: store, pool: pool))
     }
-    
+
     var body: some View {
-        if let pick = viewModel.pick{
-            TonigthsPickView(movie: pick, source: .swipe, store: store)
-        }else {
-            
+        if let pick = viewModel.pick {
+            TonightsPickView(movie: pick, source: .swipe, store: store)
+        } else {
             ZStack {
                 Color.appBackground.ignoresSafeArea()
 
@@ -49,11 +48,8 @@ struct SwipeView: View {
                             }
                         }
                     } else {
-                        // Round over – temporary until the Tonight's Pick screen exists
                         Spacer()
-                        Text("Tonight's pick:")
-                            .foregroundStyle(.gray)
-                        Text(viewModel.pick?.title ?? "No movies match your filters")
+                        Text("No movies match your filters")
                             .font(.title.bold())
                             .foregroundStyle(.white)
                             .multilineTextAlignment(.center)
@@ -62,9 +58,7 @@ struct SwipeView: View {
                 }
                 .padding()
             }
-            
         }
-        
     }
 
     // Drag the card with a finger; far enough = swipe, otherwise snap back
@@ -119,27 +113,4 @@ struct SwipeView: View {
     }
 
     // Round button with an SF Symbol
-    private func actionButton(_ symbol: String, color: Color, size: CGFloat, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: size * 0.4, weight: .bold))
-                .foregroundStyle(color)
-                .frame(width: size, height: size)
-                .background(Color.appGrey, in: .circle)
-        }
-    }
-
-    // Fly the card away, then tell the ViewModel what happened
-    private func swipe(_ action: SwipeAction, to target: CGSize) {
-        withAnimation(.easeIn(duration: 0.25)) {
-            offset = target
-        } completion: {
-            viewModel.handle(action)
-            offset = .zero
-        }
-    }
-}
-
-#Preview {
-    SwipeView(store: .preview, pool: MovieStore.preview.movies)
-}
+    private func actionButton(_ symbol: String, color: Color, size: CGFloat,

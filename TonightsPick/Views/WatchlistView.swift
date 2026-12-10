@@ -1,80 +1,58 @@
-//
-//  WatchlistView.swift
-//  TonightsPick
-//
-//  Created by stud on 12/11/2026.
-//
-
 import SwiftUI
 
-private struct MockMovie: Identifiable {
-    
-    let id: String
-    let poster: String
-    let title: String
-    let meta: String
-    
-}
-
 struct WatchlistView: View {
-    
-    //some mock data i will need WatchlistViewmodel (store.watchlist?)
-    @State private var movies = [
-        
-        MockMovie(id: "1", poster: "scream", title: "Scream", meta: "1996 ; Horror" ),
-        MockMovie(id: "2", poster: "leprechaun", title: "Leprechaun", meta: "1993 ; Horror" ),
-        MockMovie(id: "3", poster: "rubber", title: "Rubber", meta: "2010 ; Horror, Comedy" ),
-        MockMovie(id: "4", poster: "Sharknado", title: "Sharknado", meta: "2013 ; Sci-Fi" ),
-        MockMovie(id: "5", poster: "the_room", title: "The Room", meta: "2003 ; Drama" ),
-        
-        
-        
-    ]
-    
-    var body: some View{
-        ZStack{
-            Color.appBackground.ignoresSafeArea()
-            
-            VStack(alignment: .leading, spacing: 16) {
-                
-                Text("Watchlist")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(Color.appRed)
-                    .padding(.leading, 8)
-                
-                Text("\(movies.count) movies to watch")
-                    .font(.subheadline.bold())
-                    .foregroundStyle(.gray)
-                    .padding(.leading, 8)
-                
-                
-                
-                if movies.isEmpty {
-                    Spacer()
-                    Text("Your watchlist is empty!")
-                        .font(.title3.bold())
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                }else{
-                    ScrollView{
-                        VStack(spacing: 12){
-                            ForEach(movies){movie in
-                                row(movie)
+    @State private var viewModel: WatchlistViewModel
+    private let store: MovieStore
+
+    init(store: MovieStore) {
+        self.store = store
+        _viewModel = State(initialValue: WatchlistViewModel(store: store))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color.appBackground.ignoresSafeArea()
+
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Watchlist")
+                        .font(.largeTitle.bold())
+                        .foregroundStyle(Color.appRed)
+                        .padding(.leading, 8)
+
+                    Text("\(viewModel.movies.count) movies to watch")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.gray)
+                        .padding(.leading, 8)
+
+                    if viewModel.movies.isEmpty {
+                        Spacer()
+                        Text("Your watchlist is empty!")
+                            .font(.title3.bold())
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                        Spacer()
+                    } else {
+                        ScrollView {
+                            VStack(spacing: 12) {
+                                ForEach(viewModel.movies) { movie in
+                                    NavigationLink {
+                                        TonightsPickView(movie: movie, source: .watchlist, store: store)
+                                    } label: {
+                                        row(movie)
+                                    }
                                     .transition(.move(edge: .trailing).combined(with: .opacity))
-                                
+                                }
                             }
-                            
                         }
                     }
                 }
-                
+                .padding()
             }
-            .padding()
         }
     }
 
-    
-    private func row(_ movie: MockMovie) -> some View {
+    private func row(_ movie: Movie) -> some View {
         HStack(spacing: 16) {
             // Small poster
             Color.appGrey
@@ -100,8 +78,7 @@ struct WatchlistView: View {
 
             // Mark as watched
             Button {
-                print("watched: \(movie.title)")
-                remove(movie)
+                withAnimation { viewModel.markWatched(movie) }
             } label: {
                 Image(systemName: "eye.fill")
                     .font(.title3)
@@ -110,8 +87,7 @@ struct WatchlistView: View {
 
             // Remove from watchlist
             Button {
-                print("removed: \(movie.title)")
-                remove(movie)
+                withAnimation { viewModel.remove(movie) }
             } label: {
                 Image(systemName: "minus.circle.fill")
                     .font(.title3)
@@ -120,16 +96,10 @@ struct WatchlistView: View {
         }
         .padding(12)
         .background(Color.appGrey.opacity(0.5), in: .rect(cornerRadius: 16))
+        .contentShape(.rect)
     }
-
-    private func remove(_ movie: MockMovie) {
-        withAnimation {
-            movies.removeAll { $0.id == movie.id }
-        }
-    }
-
 }
 
 #Preview {
-    WatchlistView()
+    WatchlistView(store: .preview)
 }
