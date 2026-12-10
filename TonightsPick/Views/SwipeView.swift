@@ -112,5 +112,28 @@ struct SwipeView: View {
             .contentShape(.rect(cornerRadius: 24))
     }
 
-    // Round button with an SF Symbol
-    private func actionButton(_ symbol: String, color: Color, size: CGFloat,
+        // Round button with an SF Symbol
+    private func actionButton(_ symbol: String, color: Color, size: CGFloat, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: size * 0.4, weight: .bold))
+                .foregroundStyle(color)
+                .frame(width: size, height: size)
+                .background(Color.appGrey, in: .circle)
+        }
+    }
+
+    // Fly the card away, then tell the ViewModel what happened
+    private func swipe(_ action: SwipeAction, to target: CGSize) {
+        withAnimation(.easeIn(duration: 0.25)) {
+            offset = target
+        } completion: {
+            viewModel.handle(action)
+            offset = .zero
+        }
+    }
+}
+
+#Preview {
+    SwipeView(store: .preview, pool: MovieStore.preview.movies)
+}
