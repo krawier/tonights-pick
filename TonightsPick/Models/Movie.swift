@@ -8,6 +8,7 @@ struct Movie: Identifiable, Codable {
     let streaming: [String]
     let poster: String
     let trailer: String?
+    let youtube: String?
 
     var era: String {
         let decade = (year / 10 * 10) % 100

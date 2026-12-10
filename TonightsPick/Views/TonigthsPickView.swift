@@ -8,6 +8,7 @@
 
 import SwiftUI
 import AVKit
+import WebKit
 
 struct TonigthsPickView: View{
     
@@ -56,16 +57,22 @@ struct TonigthsPickView: View{
     
     
     @ViewBuilder
-    private var media: some View{
-        
-        if let player{
+    private var media: some View {
+        if let player {
+            // local file from Resources (AVKit)
             VideoPlayer(player: player)
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 16))
-        }else{
+        } else if let key = viewModel.movie.youtube,
+                let url = URL(string: "https://www.youtube.com/embed/\(key)?playsinline=1") {
+            // YouTube trailer embedded in the app
+            WebView(url: url)
+                .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                .clipShape(.rect(cornerRadius: 16))
+        } else {
             Color.appGrey
-                .aspectRatio(2.0/3.0 ,contentMode: .fit)
-                .overlay{
+                .aspectRatio(2.0 / 3.0, contentMode: .fit)
+                .overlay {
                     Image(viewModel.movie.poster)
                         .resizable()
                         .scaledToFill()
@@ -74,7 +81,6 @@ struct TonigthsPickView: View{
                 .frame(maxWidth: 240)
                 .frame(maxWidth: .infinity)
         }
-        
     }
     
     private func setUpTrailer() {
