@@ -1,5 +1,5 @@
 //
-//  TonigthsPickView.swift
+//  TonightsPickView.swift
 //  TonightsPick
 //
 //  Created by stud on 03/12/2026.
@@ -10,7 +10,7 @@ import SwiftUI
 import AVKit
 import WebKit
 
-struct TonigthsPickView: View{
+struct TonightsPickView: View{
     
     @State private var viewModel: TonightsPickViewModel
     @State private var player: AVPlayer?
