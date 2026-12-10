@@ -56,7 +56,11 @@ struct SpinView: View {
     
     private var wheel: some View{
         ZStack{
+            ForEach(Array(viewModel.movies.enumerated()), id: \.element.id){index, movie in
+                let start = Double(index) * viewModel.sliceAngle
+                
             
+            }
         }
     }
     
@@ -66,6 +70,25 @@ struct SpinView: View {
     }
     
     private var spinButton: some View{
+        
+    }
+    
+}
+
+struct WheelSlice: Shape {
+    
+    let start: Double
+    let end: Double
+    
+    func path(in rect: CGRect) -> Path{
+        
+        let center = CGPoint(x: rect.midX, y: rect.midY)
+        var path = Path()
+        path.move(to:center)
+        path.addArc(center: center, radius: min(rect.width, rect.height)/2, startAngle: .degrees(start - 90), endAngle: .degrees(end - 90), clockwise: false)
+        path.closeSubpath()
+        return path
+        
         
     }
     
