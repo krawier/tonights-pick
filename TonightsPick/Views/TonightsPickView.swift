@@ -51,7 +51,12 @@ struct TonightsPickView: View{
             }
             
         }
-        .onAppear{ setUpTrailer()}
+        .onAppear {
+            setUpTrailer()
+            if viewModel.playsRevealSound {
+                SoundService.shared.play("reveal.mp3")
+            }
+        }
         .onDisappear{ player?.pause() }
     }
     

@@ -49,8 +49,8 @@ struct HomeView: View {
                     }
 
                     // Spin It
-                    Button {
-                        print("spin")
+                    NavigationLink {
+                        SpinView(store: store, pool: viewModel.matchingMovies)
                     } label: {
                         HStack {
                             Text("Spin It!")

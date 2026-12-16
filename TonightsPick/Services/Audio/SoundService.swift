@@ -10,7 +10,7 @@ final class SoundService {
     }
 
     func play(_ name: String) {
-        guard let url = Bundle.main.url(forResource: name, withExtension: "wav") else { return }
+        guard let url = Bundle.main.url(forResource: name, withExtension: nil) else { return }
         player = try? AVAudioPlayer(contentsOf: url)
         player?.play()
     }

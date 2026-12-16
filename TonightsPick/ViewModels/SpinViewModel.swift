@@ -23,9 +23,9 @@ final class SpinViewModel {
         movies = Array(pool.shuffled().prefix(Self.wheelSize))
     }
     
-    var sliceAngle: Double(
-        360 / Double(max(movies.count, 1))
-    )
+    var sliceAngle: Double {
+    360 / Double(max(movies.count, 1))
+    }
     
     func spin(){
         
@@ -36,7 +36,7 @@ final class SpinViewModel {
         
         let center = (Double(selected) + 0.5 ) * sliceAngle
         let current = rotation.truncatingRemainder(dividingBy: 360)
-        var offset = (center - center).truncatingRemainder(dividingBy: 360)
+        var offset = (-center - current).truncatingRemainder(dividingBy: 360)
         if offset < 0 {offset += 360}
         rotation += 5 * 360 + offset
         

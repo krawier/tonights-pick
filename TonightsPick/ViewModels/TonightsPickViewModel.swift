@@ -25,6 +25,10 @@ final class TonightsPickViewModel {
         source != .watchlist
     }
     
+    var playsRevealSound: Bool {
+    source == .swipe
+    }
+    
     var isWatched: Bool{
         store.status(of: movie.id) == .watched
     }

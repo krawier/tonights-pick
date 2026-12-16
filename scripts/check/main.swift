@@ -56,3 +56,13 @@ print("Watchlist after watching one:", watchlistVM.movies.map(\.title))
 let taste = TasteViewModel(store: store)
 print("Top genres:", taste.topGenres.map { "\($0.name) \($0.count)" })
 print("You're a:", taste.topEra ?? "nobody yet")
+
+// 7. SpinViewModel
+let spin = SpinViewModel(pool: store.movies)
+spin.spin()
+spin.finish()
+if let pick = spin.pick, let index = spin.movies.firstIndex(where: { $0.id == pick.id }) {
+    let center = (Double(index) + 0.5) * spin.sliceAngle
+    let landing = (center + spin.rotation).truncatingRemainder(dividingBy: 360)
+    print("Wheel:", spin.movies.count, "Pick:", pick.title, "Under pointer:", landing < 0.001 || landing > 359.999)
+}
