@@ -1,11 +1,11 @@
--Movie-
+-Movie- done
 id: uuid
 title: string
 poster: url?
 trailer: url?
 releaseDate: date
 
--Genre-
+-Genre- done
 id: uuid
 name: string (unique)
 
@@ -13,7 +13,7 @@ name: string (unique)
 id: uuid
 name: string (unique)
 
--MovieGenre-              (Movie <-> Genre)
+-MovieGenre- done              (Movie <-> Genre)
 id: uuid
 movieId: -> Movie
 genreId: -> Genre
@@ -35,3 +35,5 @@ movieId: -> Movie
 status: toWatch | watched
 updatedAt: date
 (unique: userId + movieId)
+
+MVVM instead of Vapor?
