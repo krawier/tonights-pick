@@ -6,9 +6,6 @@
 	objectVersion = 110;
 	objects = {
 
-/* Begin PBXBuildFile section */
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		A15D31333093AF9B00DE35A4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
